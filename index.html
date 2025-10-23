@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myshop - E-commerce Homepage</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom styles for matching the template's look */
+        .header-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        }
+        .text-myshop-pink {
+            color: #ff69b4; /* Mocking the pink color from the template */
+        }
+        .bg-myshop-pink {
+            background-color: #ff69b4;
+        }
+        .nav-link {
+            transition: all 0.2s;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background-color: #ff69b4;
+            transition: width 0.3s ease-out, left 0.3s ease-out;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        @media (max-width: 640px) {
+            .hero-content {
+                text-align: center;
+                padding-top: 2rem;
+            }
+            .hero-image {
+                display: none; /* Hide complex image on small screens for simplicity */
+            }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'myshop-pink': '#ff69b4',
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- JSON Data embedded as a global variable -->
+    <script>
+        const API_DATA = {
+          "header": {
+            "logo": "Myshop"
+          },
+          "heroSection": {
+            "headline": "TAKE A MOMENT With A New Camera",
+            "ctaText": "SHOP NOW",
+            "imageUrl": "https://placehold.co/600x600/f87171/ffffff?text=Model+with+Camera"
+          },
+          "features": [
+            {
+              "iconClass": "fa-truck",
+              "title": "Free Shipping",
+              "description": "On all orders above $100."
+            },
+            {
+              "iconClass": "fa-rotate-left",
+              "title": "Money Back",
+              "description": "Guarantee 30 days money back."
+            },
+            {
+              "iconClass": "fa-headset",
+              "title": "24/7 Help Center",
+              "description": "Friendly 24/7 customer support."
+            }
+          ],
+          "newArrivals": [
+            {
+              "id": 1,
+              "category": "Smartphone",
+              "name": "Sample Product (Phone)",
+              "price": "200.00",
+              "rating": 4,
+              "imageUrl": "https://placehold.co/400x500/1C1C1C/ffffff?text=Smartphone"
+            },
+            {
+              "id": 2,
+              "category": "Accessories",
+              "name": "Sample Product (Headphones)",
+              "price": "200.00",
+              "rating": 5,
+              "imageUrl": "https://placehold.co/400x500/E3A06E/ffffff?text=Headphones"
+            },
+            {
+              "id": 3,
+              "category": "Computer",
+              "name": "Sample Product (Laptop)",
+              "price": "200.00",
+              "rating": 4,
+              "imageUrl": "https://placehold.co/400x500/1B4F72/ffffff?text=Laptop"
+            }
+          ],
+          "categoryBanners": [
+            {
+              "title": "HEADPHONE DISCOUNT",
+              "subtitle": "30% OFF",
+              "bgColor": "bg-purple-600"
+            },
+            {
+              "title": "SPECIAL PRICE",
+              "subtitle": "40% OFF",
+              "bgColor": "bg-pink-600"
+            }
+          ],
+          "comingSoonCategories": [
+            {
+              "name": "Cellphones & Accessories",
+              "productsCount": 5,
+              "imageUrl": "https://placehold.co/100x100/1C1C1C/ffffff?text=Cellphones"
+            },
+            {
+              "name": "Drone & Accessories",
+              "productsCount": 5,
+              "imageUrl": "https://placehold.co/100x100/17A589/ffffff?text=Drone"
+            },
+            {
+              "name": "Camera & Action cam",
+              "productsCount": 5,
+              "imageUrl": "https://placehold.co/100x100/5499C7/ffffff?text=Camera"
+            },
+            {
+              "name": "PlayStation & Accessories",
+              "productsCount": 5,
+              "imageUrl": "https://placehold.co/100x100/A569BD/ffffff?text=Playstation"
+            }
+          ]
+        };
+
+        /**
+         * Renders the star rating HTML for a product.
+         * @param {number} rating - The number of filled stars (1-5).
+         */
+        const renderStars = (rating) => {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) {
+                    // Filled Star
+                    stars += `<i class="fa-solid fa-star text-yellow-400 text-sm"></i>`;
+                } else {
+                    // Empty Star
+                    stars += `<i class="fa-regular fa-star text-gray-300 text-sm"></i>`;
+                }
+            }
+            return stars;
+        };
+
+        const renderProducts = (products) => {
+            const productGrid = document.getElementById('product-grid');
+            productGrid.innerHTML = ''; // Clear previous products
+
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'w-full sm:w-1/2 lg:w-1/3 p-4 group cursor-pointer';
+                productCard.innerHTML = `
+                    <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden">
+                        <!-- Product Image -->
+                        <div class="h-64 bg-gray-100 flex items-center justify-center p-4">
+                            <img src="${product.imageUrl}" alt="${product.name}" class="h-full w-auto object-contain transition duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/400x500/eeeeee/333333?text=Image+Error';">
+                        </div>
+                        <!-- Product Info -->
+                        <div class="p-4 text-center">
+                            <h3 class="text-lg font-semibold text-gray-900">${product.name}</h3>
+                            <div class="flex justify-center items-center my-1">
+                                <span class="text-xl font-bold text-myshop-pink mr-3">$${product.price}</span>
+                                <div class="flex space-x-0.5">
+                                    ${renderStars(product.rating)}
+                                </div>
+                            </div>
+                            <div class="text-myshop-pink flex justify-center mt-2">
+                                <i class="fa-regular fa-heart text-lg hover:text-red-500 transition"></i>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                productGrid.appendChild(productCard);
+            });
+        };
+
+        const initDynamicContent = () => {
+            // 1. Render Hero Section
+            document.getElementById('hero-headline').textContent = API_DATA.heroSection.headline;
+            document.getElementById('hero-image').src = API_DATA.heroSection.imageUrl;
+
+            // 2. Render Features
+            const featuresContainer = document.getElementById('features-container');
+            featuresContainer.innerHTML = API_DATA.features.map(f => `
+                <div class="flex items-center space-x-4 p-4 border rounded-xl bg-white shadow-sm hover:shadow-md transition">
+                    <i class="fa-solid ${f.iconClass} text-2xl text-myshop-pink w-8 h-8 flex items-center justify-center rounded-full bg-myshop-pink bg-opacity-10"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900">${f.title}</p>
+                        <p class="text-sm text-gray-500">${f.description}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // 3. Render New Arrivals
+            renderProducts(API_DATA.newArrivals);
+
+            // 4. Render Banners
+            const bannerContainer = document.getElementById('banner-container');
+            bannerContainer.innerHTML = API_DATA.categoryBanners.map((banner, index) => {
+                // Determine layout/color based on index to match template
+                const classes = index === 0
+                    ? 'p-6 md:p-10 text-white flex-1 min-h-[150px] flex flex-col justify-center rounded-xl overflow-hidden bg-purple-500' // Purple/headphone
+                    : 'p-6 md:p-10 text-white flex-1 min-h-[150px] flex flex-col justify-center rounded-xl overflow-hidden bg-pink-600'; // Pink/camera
+
+                return `
+                    <div class="flex-1 min-w-[300px] relative">
+                        <div class="${classes}">
+                            <div class="text-sm font-light uppercase">
+                                ${banner.title}
+                            </div>
+                            <div class="text-4xl font-extrabold mt-1">
+                                ${banner.subtitle}
+                            </div>
+                            <p class="mt-2 text-sm">Shop Now <i class="fa-solid fa-arrow-right ml-1"></i></p>
+                        </div>
+                        <!-- Mock Image for template look -->
+                        <img class="absolute right-0 bottom-0 h-full w-auto object-cover opacity-30 mix-blend-overlay" src="https://placehold.co/100x100/ffffff/ffffff" onerror="this.remove()">
+                    </div>
+                `;
+            }).join('');
+
+
+            // 5. Render Coming Soon Categories
+            const comingSoonContainer = document.getElementById('coming-soon-container');
+            comingSoonContainer.innerHTML = API_DATA.comingSoonCategories.map(cat => `
+                <div class="flex items-center space-x-4 p-4 bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <img src="${cat.imageUrl}" alt="${cat.name}" class="w-16 h-16 rounded-lg object-cover">
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">${cat.name}</p>
+                        <p class="text-sm text-gray-500">${cat.productsCount} Products</p>
+                    </div>
+                    <a href="#" class="text-sm font-medium text-myshop-pink hover:underline">+ Shop Now</a>
+                </div>
+            `).join('');
+        };
+
+        // Initialize content on window load
+        window.onload = initDynamicContent;
+    </script>
+
+
+    <!-- Header Section -->
+    <header class="header-shadow sticky top-0 z-50 bg-white">
+        <!-- Top Bar -->
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center text-sm">
+            <div class="font-bold text-2xl text-myshop-pink">Myshop</div>
+            <div class="flex items-center space-x-6">
+                <div class="hidden sm:flex border rounded-full overflow-hidden">
+                    <input type="search" placeholder="What you need..." class="px-4 py-2 text-sm focus:outline-none w-64">
+                    <button class="px-4 bg-myshop-pink text-white hover:opacity-90">
+                        SEARCH
+                    </button>
+                </div>
+                <i class="fa-solid fa-cart-shopping text-xl cursor-pointer hover:text-myshop-pink"></i>
+                <i class="fa-regular fa-heart text-xl cursor-pointer hover:text-myshop-pink"></i>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="bg-gray-800 text-white">
+            <div class="container mx-auto px-4 flex justify-start items-center space-x-6 py-3">
+                <button class="flex items-center space-x-2 px-4 py-1.5 bg-myshop-pink text-white rounded-md hover:bg-pink-700 transition">
+                    <i class="fa-solid fa-bars"></i>
+                    <span class="font-medium">Browse Categories</span>
+                </button>
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="#" class="nav-link text-white hover:text-myshop-pink">HOME</a>
+                    <a href="#" class="nav-link text-white hover:text-myshop-pink">ABOUT US</a>
+                    <a href="#" class="nav-link text-white hover:text-myshop-pink">SHOP</a>
+                    <a href="#" class="nav-link text-white hover:text-myshop-pink">BLOG</a>
+                    <a href="#" class="nav-link text-white hover:text-myshop-pink">CONTACT</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 mt-8">
+        <!-- Hero Section: Top Trending -->
+        <section class="bg-gray-100 rounded-2xl overflow-hidden mb-12 relative">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <!-- Text Content -->
+                <div class="p-8 md:p-16 w-full md:w-1/2 hero-content">
+                    <p class="text-sm font-semibold uppercase text-gray-500 mb-2">TOP TRENDING</p>
+                    <h1 id="hero-headline" class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
+                        <!-- Dynamic content will go here -->
+                    </h1>
+                    <button class="px-8 py-3 border-2 border-gray-900 font-semibold text-gray-900 hover:bg-gray-900 hover:text-white transition duration-300 rounded-xl">
+                        SHOP NOW
+                    </button>
+                </div>
+                <!-- Image -->
+                <div class="w-full md:w-1/2 h-80 md:h-full flex justify-end items-end relative overflow-hidden">
+                    <img id="hero-image" src="" alt="Model with Camera" class="absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/800x600/f87171/ffffff?text=Camera+Promotion';">
+                    <!-- Social Icons Overlay -->
+                    <div class="absolute right-4 top-1/2 transform -translate-y-1/2 flex flex-col space-y-3 p-2 bg-white/70 backdrop-blur-sm rounded-full shadow-lg">
+                        <i class="fa-brands fa-instagram text-xl cursor-pointer hover:text-myshop-pink"></i>
+                        <i class="fa-brands fa-facebook-f text-xl cursor-pointer hover:text-myshop-pink"></i>
+                        <i class="fa-brands fa-pinterest-p text-xl cursor-pointer hover:text-myshop-pink"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Icons Section -->
+        <section class="mb-12">
+            <div id="features-container" class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <!-- Dynamic features will be inserted here -->
+            </div>
+        </section>
+
+        <!-- New Arrivals Section -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">New Arrivals</h2>
+
+            <!-- Category Tabs -->
+            <div class="flex space-x-4 mb-8 border-b pb-2">
+                <button class="text-myshop-pink border-b-2 border-myshop-pink font-semibold px-3 py-1">Camera</button>
+                <button class="text-gray-500 hover:text-myshop-pink px-3 py-1 transition">Smartphone</button>
+                <button class="text-gray-500 hover:text-myshop-pink px-3 py-1 transition">Toys</button>
+                <button class="text-gray-500 hover:text-myshop-pink px-3 py-1 transition">Computer</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="flex flex-wrap -m-4 relative">
+                <!-- Left/Right Arrow Mockups -->
+                <div class="absolute left-0 top-1/2 transform -translate-y-1/2 cursor-pointer p-3 bg-white/70 rounded-full shadow-lg z-10 hover:bg-white transition">
+                    <i class="fa-solid fa-chevron-left text-gray-700"></i>
+                </div>
+                <div class="absolute right-0 top-1/2 transform -translate-y-1/2 cursor-pointer p-3 bg-white/70 rounded-full shadow-lg z-10 hover:bg-white transition">
+                    <i class="fa-solid fa-chevron-right text-gray-700"></i>
+                </div>
+
+                <!-- Dynamic products will be inserted here -->
+            </div>
+        </section>
+
+        <!-- Discount Banners -->
+        <section class="mb-12">
+            <div id="banner-container" class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-6">
+                <!-- Dynamic banners will be inserted here -->
+            </div>
+        </section>
+
+        <!-- Coming Soon Categories -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Coming Soon</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="coming-soon-container">
+                <!-- Dynamic categories will be inserted here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Mockup -->
+    <footer class="bg-gray-900 text-white mt-12 py-10">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-lg font-semibold mb-2">Myshop</p>
+            <p class="text-sm text-gray-400">© 2024 All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

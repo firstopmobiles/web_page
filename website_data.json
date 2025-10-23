@@ -1,0 +1,87 @@
+{
+"header": {
+"logo": "Myshop"
+},
+"heroSection": {
+"headline": "TAKE A MOMENT With A New Camera",
+"ctaText": "SHOP NOW",
+"imageUrl": "https://www.google.com/search?q=https://placehold.co/1000x800/ff69b4/ffffff%3Ftext%3DModel%2Bwith%2BCamera"
+},
+"features": [
+{
+"iconClass": "truck",
+"title": "Free Shipping",
+"description": "On all orders above $100."
+},
+{
+"iconClass": "rotate-left",
+"title": "Money Back",
+"description": "Guarantee 30 days money back."
+},
+{
+"iconClass": "headset",
+"title": "24/7 Help Center",
+"description": "Friendly 24/7 customer support."
+}
+],
+"newArrivals": [
+{
+"id": 1,
+"category": "Smartphone",
+"name": "Sample Product (Phone)",
+"price": "200.00",
+"rating": 4,
+"imageUrl": "https://www.google.com/search?q=https://placehold.co/400x500/1C1C1C/ffffff%3Ftext%3DSmartphone"
+},
+{
+"id": 2,
+"category": "Accessories",
+"name": "Sample Product (Headphones)",
+"price": "200.00",
+"rating": 5,
+"imageUrl": "https://www.google.com/search?q=https://placehold.co/400x500/E3A06E/ffffff%3Ftext%3DHeadphones"
+},
+{
+"id": 3,
+"category": "Computer",
+"name": "Sample Product (Laptop)",
+"price": "200.00",
+"rating": 4,
+"imageUrl": "https://www.google.com/search?q=https://placehold.co/400x500/1B4F72/ffffff%3Ftext%3DLaptop"
+}
+],
+"categoryBanners": [
+{
+"title": "HEADPHONE DISCOUNT",
+"subtitle": "30% OFF",
+"color": "bg-purple-300"
+},
+{
+"title": "SPECIAL PRICE",
+"subtitle": "40% OFF",
+"color": "bg-pink-600 text-white"
+}
+],
+"comingSoonCategories": [
+{
+"name": "Cellphones & Accessories",
+"productsCount": 5,
+"imageUrl": "https://www.google.com/search?q=https://placehold.co/100x100/1C1C1C/ffffff%3Ftext%3DPhone%2BAccessory"
+},
+{
+"name": "Drone & Accessories",
+"productsCount": 5,
+"imageUrl": "https://www.google.com/search?q=https://placehold.co/100x100/17A589/ffffff%3Ftext%3DDrone"
+},
+{
+"name": "Camera & Action cam",
+"productsCount": 5,
+"imageUrl": "https://www.google.com/search?q=https://placehold.co/100x100/5499C7/ffffff%3Ftext%3DAction%2BCam"
+},
+{
+"name": "PlayStation & Accessories",
+"productsCount": 5,
+"imageUrl": "https://www.google.com/search?q=https://placehold.co/100x100/A569BD/ffffff%3Ftext%3DGame%2BConsole"
+}
+]
+}
